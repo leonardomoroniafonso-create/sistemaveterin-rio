@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Pet - Vetplus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .form-container h2 {
+            color: #5eb0d6;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"], input[type="nome"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"], input[type="especie"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"], input[type="raca"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #69ce93;
+        }
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    
+    <h2>Cadastrar Novo Pet</h2>
+    
+    <form action="/cadastrar_pet" method="POST">
+
+        <label for="microchip">Microchip</label><br>
+        <input type="text" id="microchip" name="microchip" required><br><br>     
+
+        <label for="nome">Nome do Pet:</label><br>
+        <input type="text" id="nome" name="nome" required><br><br>
+
+        <label for="especie">Espécie (ex: Cachorro, Gato):</label><br>
+        <input type="text" id="especie" name="especie" required><br><br>
+
+        <label for="raca">Raça:</label><br>
+        <input type="text" id="raca" name="raca"><br><br>
+
+        <label for="peso">Peso atual:</label><br>
+        <input type="text" id="peso" name="peso"><br><br>
+
+        <label for="tutor_id">Selecione o Tutor:</label><br>
+        <select id="tutor_id" name="tutor_id" required>
+            <option value="">-- Escolha um tutor --</option>
+            {% for tutor in tutores %}
+                <option value="{{ tutor[0] }}">{{ tutor[1] }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Salvar Pet</button>
+    </form>
+
+    <br>
+    <a href="/dashboard" class="voltar">⬅ Voltar para o Dashboard</a>
+    
+</div>
+</body>
+</html>
